@@ -1,0 +1,11 @@
+{
+  "name": "soak",
+  "protocol": "TCP",
+  "host": "127.0.0.1",
+  "port": 9000,
+  "payloadBytes": 256,
+  "phases": [
+    { "name": "steady", "durationSec": 120, "connections": 100, "messagesPerSecPerConn": 10 }
+  ],
+  "thresholds": { "maxP99Ms": 50, "maxErrorRatePct": 0.5, "minThroughputPerSec": 800 }
+}

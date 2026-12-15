@@ -1,0 +1,11 @@
+{
+  "name": "udp",
+  "protocol": "UDP",
+  "host": "127.0.0.1",
+  "port": 9001,
+  "payloadBytes": 64,
+  "phases": [
+    { "name": "udp-steady", "durationSec": 10, "connections": 50, "messagesPerSecPerConn": 20 }
+  ],
+  "thresholds": { "maxP99Ms": 50, "maxErrorRatePct": 1.0, "minThroughputPerSec": 500 }
+}
