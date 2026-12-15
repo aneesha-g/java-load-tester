@@ -1,0 +1,11 @@
+{
+  "name": "smoke",
+  "protocol": "TCP",
+  "host": "127.0.0.1",
+  "port": 9000,
+  "payloadBytes": 64,
+  "phases": [
+    { "name": "warmup", "durationSec": 5, "connections": 10, "messagesPerSecPerConn": 10 }
+  ],
+  "thresholds": { "maxP99Ms": 50, "maxErrorRatePct": 1.0, "minThroughputPerSec": 50 }
+}
