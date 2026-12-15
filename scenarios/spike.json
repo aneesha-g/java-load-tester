@@ -1,0 +1,13 @@
+{
+  "name": "spike",
+  "protocol": "TCP",
+  "host": "127.0.0.1",
+  "port": 9000,
+  "payloadBytes": 128,
+  "phases": [
+    { "name": "calm",   "durationSec": 10, "connections": 50,  "messagesPerSecPerConn": 10 },
+    { "name": "spike",  "durationSec": 8,  "connections": 800, "messagesPerSecPerConn": 25 },
+    { "name": "recover","durationSec": 10, "connections": 50,  "messagesPerSecPerConn": 10 }
+  ],
+  "thresholds": { "maxP99Ms": 100, "maxErrorRatePct": 2.0, "minThroughputPerSec": 1000 }
+}
