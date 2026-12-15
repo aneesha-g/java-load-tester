@@ -1,0 +1,11 @@
+{
+  "name": "stress",
+  "protocol": "TCP",
+  "host": "127.0.0.1",
+  "port": 9000,
+  "payloadBytes": 128,
+  "phases": [
+    { "name": "stress-6000", "durationSec": 20, "connections": 6000, "messagesPerSecPerConn": 2 }
+  ],
+  "thresholds": { "maxP99Ms": 100, "maxErrorRatePct": 2.0, "minThroughputPerSec": 5000 }
+}
