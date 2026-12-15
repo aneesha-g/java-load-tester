@@ -1,0 +1,14 @@
+{
+  "name": "ramp",
+  "protocol": "TCP",
+  "host": "127.0.0.1",
+  "port": 9000,
+  "payloadBytes": 128,
+  "phases": [
+    { "name": "ramp-50",  "durationSec": 10, "connections": 50,  "messagesPerSecPerConn": 20 },
+    { "name": "ramp-150", "durationSec": 10, "connections": 150, "messagesPerSecPerConn": 20 },
+    { "name": "ramp-300", "durationSec": 10, "connections": 300, "messagesPerSecPerConn": 20 },
+    { "name": "ramp-500", "durationSec": 10, "connections": 500, "messagesPerSecPerConn": 20 }
+  ],
+  "thresholds": { "maxP99Ms": 50, "maxErrorRatePct": 1.0, "minThroughputPerSec": 1000 }
+}

@@ -38,7 +38,20 @@ public class Main {
             return;
         }
         Scenario scenario = Scenario.load(args[1]);
+        boolean withDashboard = true;
+        int dashboardPort = 8080;
+        for (int i = 2; i < args.length; i++) {
+            if (args[i].equals("--no-dashboard")) withDashboard = false;
+            else if (args[i].equals("--port")) dashboardPort = Integer.parseInt(args[++i]);
+        }
+
         Metrics metrics = new Metrics();
+        DashboardServer dashboard = null;
+        if (withDashboard) {
+            dashboard = new DashboardServer(dashboardPort, metrics);
+            dashboard.start();
+            System.out.println("Dashboard: http://localhost:" + dashboardPort);
+        }
 
         System.out.println("Running scenario '" + scenario.name() + "' against "
                 + scenario.protocol() + " " + scenario.host() + ":" + scenario.port());
@@ -50,7 +63,14 @@ public class Main {
         printReport(report);
         Path file = writeReport(report);
         System.out.println("Results saved to " + file);
-        System.exit(report.passed() ? 0 : 1);
+
+        if (dashboard != null) {
+            System.out.println("Dashboard is still running at http://localhost:" + dashboardPort
+                    + " (press Ctrl+C to quit)");
+            Thread.currentThread().join();
+        } else {
+            System.exit(report.passed() ? 0 : 1);
+        }
     }
 
     private static void printProgress(Metrics metrics) {
@@ -101,6 +121,7 @@ public class Main {
         System.out.println("""
                 Usage:
                   echo-server [tcpPort] [udpPort]   start the test target (defaults 9000, 9001)
-                  run <scenario.json>               run a scenario""");
+                  run <scenario.json> [--no-dashboard] [--port N]
+                                                             run a scenario""");
     }
 }
